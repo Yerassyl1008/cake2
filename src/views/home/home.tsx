@@ -1,12 +1,10 @@
-import ShowTodos from '@/features/todo/ui'
-import React from 'react'
+import HomeView from "@/app/page";
+import React from "react";
 
-const HomePage = () => {
+export const HomePage = () => {
   return (
     <div>
-        <ShowTodos />
+      <HomeView />
     </div>
-  )
-}
-
-export default HomePage
+  );
+};
