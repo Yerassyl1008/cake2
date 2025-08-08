@@ -3,6 +3,8 @@ import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
+// dwada
+
 export function AboutSection() {
   return (
     <section className="container mx-auto px-4 md:px-6 py-10">
