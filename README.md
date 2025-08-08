@@ -1,36 +1,164 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Todos (Next.js 15, TypeScript, FSD)
 
-## Getting Started
+Легкий пример приложения на Next.js (App Router) c FSD-архитектурой: список задач с пагинацией, React Query для данных, axios для API, Tailwind v4 и shadcn/ui для UI.
 
-First, run the development server:
+### Стек
+
+- **Framework**: Next.js 15 (App Router), React 19, TypeScript
+- **Стили**: Tailwind CSS v4
+- **UI**: shadcn/ui (Radix UI)
+- **Данные**: TanStack Query v5
+- **HTTP**: axios
+- **Валидация/формы**: Zod, React Hook Form (подключены в deps)
+- **Состояние**: Zustand (в deps)
+- **Архитектура**: FSD (Feature-Sliced Design)
+- **Иконки**: lucide-react
+
+### Быстрый старт
+
+1. Установите зависимости:
+
+```bash
+npm i
+# или pnpm i / yarn / bun
+```
+
+2. Настройте переменные окружения (`.env.local`):
+
+```bash
+NEXT_PUBLIC_API_URL=https://dummyjson.com/todos
+# Пример: публичный JSON API для todos.
+# Важно: это значение используется как baseURL для axios.
+```
+
+3. Запуск:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Сборка/production:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Скрипты
 
-To learn more about Next.js, take a look at the following resources:
+- **dev**: запуск dev-сервера (Turbopack)
+- **build**: сборка
+- **start**: запуск в production-режиме
+- **lint**: линтинг
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Структура проекта (FSD)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+  app/                 # App Router: layout, страницы, провайдеры
+    layout.tsx
+    page.tsx
+    providers.tsx
+    todo/[id]/page.tsx
+  components/ui/       # shadcn/ui компоненты
+  entities/            # Базовые сущности домена
+    todo/
+      types.ts
+      mapper.ts
+  features/            # Фичи (готовые блоки с логикой и UI)
+    todo/
+      model/todos-api.ts
+      ui/
+        index.tsx
+        todo-item.tsx
+  hooks/               # Общие хуки
+  lib/                 # Утилиты (напр. cn)
+  shared/
+    api/               # Клиент API: axios instance, endpoints, types, query-client
+      api.config.ts
+      api.instance.ts
+      generated.ts
+      query-client.ts
+      types.ts
+    constants/
+      endpoints.ts
+  views/               # Компоновки страниц/сцен
+    home/home.tsx
+    todo-item/todo-item.tsx
+```
 
-## Deploy on Vercel
+### Архитектура и ключевые модули
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Провайдер данных**: TanStack Query подключён глобально через `QueryProvider`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```startLine:endLine:filepath
+1:13:src/app/providers.tsx
+'use client'
+
+import { queryClient } from "@/shared/api/query-client";
+import { QueryClientProvider } from "@tanstack/react-query";
+
+export function QueryProvider({ children }: { children: React.ReactNode }) {
+  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+}
+```
+
+- **Глобальное подключение провайдера**:
+
+```startLine:endLine:filepath
+21:33:src/app/layout.tsx
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="...">
+        <QueryProvider>
+          {children}
+        </QueryProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+- **Фича Todos**:
+  - `useGetTodosQuery(limit, skip)` — загрузка списка с пагинацией.
+  - `ShowTodos` — вывод и пагинация, `TodoItem` — строка задачи.
+
+### API и данные
+
+- **Базовый URL** берётся из `NEXT_PUBLIC_API_URL`:
+
+```startLine:endLine:filepath
+3:9:src/shared/api/api.instance.ts
+export const apiInstance = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  headers: { "Content-Type": "application/json" },
+});
+```
+
+- **Endpoints** и вызовы:
+
+```startLine:endLine:filepath
+1:9:src/shared/constants/endpoints.ts
+export const API_ENDPOINTS = {
+  TODOS: {
+    GET: (limit: number, skip: number) => `?limit=${limit}&skip=${skip}`,
+    GET_BY_ID: (id: number) => `/${id}`,
+    CREATE: '/add',
+    EDIT: (id: number) => `/${id}`,
+    DELETE: (id: number) => `/${id}`,
+  }
+}
+```
+
+```startLine:endLine:filepath
+5:10:src/shared/api/generated.ts
+export const getTodos = (limit: number, skip: number) => {
+  return createInstance<TodosResponse>({
+    url: API_ENDPOINTS.TODOS.GET(limit, skip),
+    method: "get",
+  });
+}
+```
