@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Card, CardContent } from "@/lib/components/ui/card";
 import { Separator } from "@/lib/components/ui/separator";
+
 export function AboutSection() {
   return (
     <section className="container mx-auto px-4 md:px-6 py-10">
@@ -22,15 +23,16 @@ export function AboutSection() {
                 которых мы печём.
               </p>
               <p className="text-muted-foreground mt-3 pt-4  text-sm ">
-                Нам важно, чтобы в каждом кусочке вы чувствовали: 
+                Нам важно, чтобы в каждом кусочке вы чувствовали:
                 <br />
-                — что тесто замешано вручную, 
+                — что тесто замешано вручную,
                 <br />
-                — что крем взбит с заботой, 
+                — что крем взбит с заботой,
                 <br />
                 — что ягоды выбраны с душой.
-                <br />s Flake & Cake — это про уют, про тепло, про то, что вкусное может быть и
-                красивым, и честным. <br />
+                <br />
+                Flake & Cake — это про уют, про тепло, про то, что вкусное может быть и красивым, и
+                честным. <br />
                 Мы — за натуральность, эстетику и настоящее счастье, которое начинается с маленькой
                 сладости.
               </p>
