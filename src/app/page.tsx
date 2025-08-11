@@ -1,5 +1,5 @@
 import Hero from "./modules/Hero/page";
-import { AboutSection } from "./aboutSection/about-section";
+import { AboutSection } from "./components/ui/about-section";
 import { MenuCard } from "@/lib/components/ui/menu-card";
 export default function Home() {
   return (
