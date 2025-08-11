@@ -1,12 +1,16 @@
 import Hero from "./modules/Hero/page";
 import { AboutSection } from "./components/ui/about-section";
 import { MenuCard } from "@/lib/components/ui/menu-card";
+import { Header } from "./modules";
+import Footer from "./components/Footer";
 export default function Home() {
   return (
+    <> 
+      <Header />
+
     <div className="mx-auto max-w-6xl px-4 md:px-6 py-6 space-y-12">
-      <Hero />
       <AboutSection />
-      x
+        
       <MenuCard
         title="Торты"
         description={`Торты от Flake & Cake — когда праздник внутри.
@@ -44,5 +48,8 @@ export default function Home() {
         bgColor="bg-amber-50"
       />
     </div>
+    <Footer />
+    </>
+
   );
 }

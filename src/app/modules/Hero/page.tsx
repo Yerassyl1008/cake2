@@ -5,7 +5,7 @@
 "use client";
 
 import Image from "next/image";
-import { AspectRatio } from "@/lib/components/ui/aspect-ratio";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 // import { Button } from "@/lib/components/ui/button";
 export default function Hero() {
   return (
