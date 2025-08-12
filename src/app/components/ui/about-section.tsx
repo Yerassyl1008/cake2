@@ -1,18 +1,18 @@
 import Image from "next/image";
 import { Card, CardContent } from "@/lib/components/ui/card";
-import { Separator } from "@/lib/components/ui/separator";
+// import { Separator } from "@/lib/components/ui/separator";
 
-export function AboutSection() {
+export function AboutSection() {   
   return (
-    <section className="container mx-auto px-4 md:px-6 py-10">
+    <section className="mx-auto py-10 w-full">
       <Card className=" rounded-3xl ring-1 ring-black/5 shadow-sm bg-[#857B69]/10">
         <CardContent className="p-6 md:p-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
             {/* Текст */}
-            <div className="md:col-span-7">
-              <h2 className="text-xl md:text-2xl font-semibold">О нас</h2>
-              <Separator className="my-4" />
-              <p className="text-muted-foreground text-sm text-black ">
+            <div>
+              <h2 className="text-xl md:text-2xl font-semibold inline-block border-b-2 border-[#E39648] pb-4 ">О нас</h2>
+              {/* <Separator className="my-4" /> */}
+              <p className="text-muted-foreground text-sm text-black pt-4">
                 <span className="font-bold text-black">
                   Flake & Cake — это не просто кондитерская. Это место, где сладости обретают душу.
                 </span>
@@ -39,10 +39,10 @@ export function AboutSection() {
             </div>
 
             {/* Фото */}
-            <div className="md:col-span-5">
+            <div>
               <div className="rounded-xl overflow-hidden">
                 <Image
-                  src="/Frame 427318238.png"
+                  src="/pexels-ron-lach-8426685 1.png"
                   alt="Кондитер за работой"
                   width={800}
                   height={600}
