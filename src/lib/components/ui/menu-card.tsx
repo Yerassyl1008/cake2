@@ -32,7 +32,7 @@ export function MenuCard({ title, description, image, bgColor }: MenuCardProps) 
               Каталог <ArrowRight size={16} />
             </button>
           </div>
-          <p className="text-gray-800">{description}</p>
+          <div className="text-gray-800">{description}</div>
           
         </div>
 
